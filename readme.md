@@ -112,7 +112,7 @@ streamlit run app.py
 **Yash Patil**  
 B.E. EEE + M.Sc. Mathematics | BITS Pilani
 
-[GitHub](https://github.com/Yp3RR) | [LinkedIn]([your-linkedin](https://www.linkedin.com/in/yash-patil-27b060312/))
+[GitHub](https://github.com/Yp3RR) | [LinkedIn]((https://www.linkedin.com/in/yash-patil-27b060312/))
 
 ## 📝 License
 
