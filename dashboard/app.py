@@ -31,9 +31,19 @@ st.sidebar.metric("Test RMSE", "$181")
 st.header("Sample Predictions")
 
 # Show sample predictions
-sample = test[['Store', 'Dept', 'Weekly_Sales']].head(10).copy()
+drop_cols = ['Weekly_Sales', 'Date', 'Store', 'Dept']
+X_test = test.drop(columns=drop_cols)
 
-# Get predictions for sample (need to prepare features properly)
+le = joblib.load('../models/label_encoder.pkl')
+X_test['Type'] = le.transform(X_test['Type'])
+X_test['Sales_Velocity'] = X_test['Sales_Velocity'].replace([np.inf, -np.inf], 0)
+
+y_pred = model.predict(X_test)
+
+sample = test[['Store', 'Dept', 'Weekly_Sales']].head(10).copy()
+sample['Predicted_Sales'] = y_pred[:10].round(2)
+sample['Error'] = (sample['Weekly_Sales'] - sample['Predicted_Sales']).round(2)
+
 st.dataframe(sample)
 
 # Visualizations
